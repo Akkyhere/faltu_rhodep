@@ -1,0 +1,184 @@
+From 63e0390885a7fe07e2f8c23865cbbfe63d76fb5b Mon Sep 17 00:00:00 2001
+From: Akky <itsakkysharma@gmail.com>
+Date: Wed, 30 Dec 2026 19:54:57 +0000
+Subject: [PATCH] MotCamera4: Patch cameraserver for Moto HDR
+
+Signed-off-by: Akky <itsakkysharma@gmail.com>
+---
+ motcamera4.mk       |   3 +
+ patch_camera_hdr.sh | 151 ++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 154 insertions(+)
+ create mode 100755 patch_camera_hdr.sh
+
+diff --git a/motcamera4.mk b/motcamera4.mk
+index 3d05842..9763e3d 100644
+--- a/motcamera4.mk
++++ b/motcamera4.mk
+@@ -104,3 +104,6 @@ endif
+ 
+ # Moto Camera Common
+ $(call inherit-product, vendor/motorola/MotCamera-common/common.mk)
++
++# Patch cameraserver for Moto HDR out-of-order shutter
++$(shell bash vendor/motorola/MotCamera4-sm6375/patch_camera_hdr.sh >&2)
+\ No newline at end of file
+diff --git a/patch_camera_hdr.sh b/patch_camera_hdr.sh
+new file mode 100755
+index 0000000..1a4d65f
+--- /dev/null
++++ b/patch_camera_hdr.sh
+@@ -0,0 +1,151 @@
++
++#!/usr/bin/env bash
++# patch_camera_hdr.sh
++# Moto HDR out-of-order shutter workaround for rhodep.
++# Run from ROM source root after repo sync and before build.
++# Idempotent: safe to run multiple times.
++
++set -u
++
++TOP="${ANDROID_BUILD_TOP:-$PWD}"
++cd "$TOP" || exit 1
++
++MARK="HDR_SHUTTER_WORKAROUND"
++RC=0
++
++pass() { printf '[PASS] %s\n' "$*"; }
++warn() { printf '[WARN] %s\n' "$*"; }
++fail() { printf '[FAIL] %s\n' "$*"; RC=1; }
++
++# ---- A1: Patch cameraserver shutter-order check -------------------------
++
++DIR="frameworks/av/services/camera/libcameraservice"
++
++if [ ! -d "$DIR" ]; then
++    warn "A1 $DIR not found (run from ROM root)"
++else
++    FILES=$(grep -rl "Shutter notification out-of-order" "$DIR" 2>/dev/null || true)
++
++    if [ -z "$FILES" ]; then
++        warn "A1 shutter-order string not found"
++    else
++        while IFS= read -r f; do
++            [ -z "$f" ] && continue
++
++            if grep -q "$MARK" "$f"; then
++                pass "A1 $f already patched"
++                continue
++            fi
++
++            python3 - "$f" "$MARK" <<'PY' || {
++import re, sys, subprocess
++
++path, mark = sys.argv[1], sys.argv[2]
++src = open(path).read()
++
++pat = re.compile(
++    r'(?:\w*SET_ERR\w*|[\w.>-]*setErrorState)\(\s*'
++    r'(?:[A-Z_]+\s*,\s*)?'
++    r'("Shutter notification out-of-order[^;]*?)\)\s*;',
++    re.S
++)
++
++new, n = pat.subn(
++    lambda m:
++        '/* %s: stock Moto HAL reports ZSL original frame numbers; '
++        'ignore stale shutters\n'
++        '             instead of putting the device into an error state */\n'
++        '            ALOGW(%s);'
++        % (mark, m.group(1)),
++    src
++)
++
++if n < 1:
++    sys.stderr.write("--- No match; inspect source ---\n")
++    subprocess.call([
++        'grep', '-n', '-B12', '-A8',
++        'Shutter notification out-of-order', path
++    ])
++    sys.exit(1)
++
++open(path, 'w').write(new)
++print("Patched %d site(s) in %s" % (n, path))
++PY
++                fail "A1 could not patch $f"
++                continue
++            }
++
++            if grep -q "$MARK" "$f"; then
++                pass "A1 patched $f"
++
++                if grep -A6 "$MARK" "$f" | grep -q 'return;'; then
++                    pass "A1 early return preserved"
++                else
++                    fail "A1 no return after patched ALOGW — review $f"
++                fi
++            fi
++        done <<< "$FILES"
++    fi
++fi
++
++# ---- A2: Verify Moto Camera APK ----------------------------------------
++
++APK=$(find vendor/motorola -type f \( \
++    -name 'MotCamera4.apk' -o \
++    -name 'MotCamera3.apk' -o \
++    -name 'MotCamera4-rhodep.apk' \
++    \) 2>/dev/null | head -1)
++
++if [ -z "$APK" ]; then
++    warn "A2 no MotCamera APK found under vendor/motorola"
++else
++    SZ=$(stat -c %s "$APK")
++
++    if [ "$SZ" -lt 1000000 ]; then
++        fail "A2 $APK is $SZ bytes (possible Git LFS pointer)"
++    else
++        pass "A2 $APK is $((SZ / 1024 / 1024)) MB"
++    fi
++fi
++
++# ---- A3: Verify libAncFaceDetect.so -------------------------------
++
++HITS=$(grep -rIl "libAncFaceDetect" \
++    vendor/motorola device/motorola 2>/dev/null | head -3)
++
++BLOB=$(find vendor/motorola device/motorola \
++    -name 'libAncFaceDetect.so' 2>/dev/null | head -1)
++
++if [ -n "$BLOB" ]; then
++    pass "A3 blob present: $BLOB"
++elif [ -n "$HITS" ]; then
++    warn "A3 referenced but blob file not found: $HITS"
++else
++    warn "A3 libAncFaceDetect.so not found in vendor trees"
++fi
++
++# ---- A4: Verify camera properties --------------------------------------
++
++if [ -f vendor/motorola/camera/camera.mk ]; then
++
++    for p in \
++        persist.vendor.camera.physical.num \
++        vendor.camera.aux.packagelist
++    do
++        if grep -q "$p" vendor/motorola/camera/camera.mk; then
++            pass "A4 $p set in camera.mk"
++        else
++            warn "A4 $p not found in camera.mk"
++        fi
++    done
++
++    if grep -rq "camera.mk" device/motorola 2>/dev/null; then
++        pass "A4 camera.mk is inherited by a device tree"
++    else
++        warn "A4 no device tree inherits camera.mk"
++    fi
++else
++    warn "A4 vendor/motorola/camera/camera.mk not found"
++fi
++
++exit "$RC"
+-- 
+2.43.0
+

@@ -64,4 +64,5 @@
   <project name="proprietary_vendor_motorola_MotoSignatureApp" path="vendor/motorola/MotoSignatureApp" remote="deivid21" revision="refs/heads/android-17" />
   <remove-project name="platform/external/exfatprogs" />
   <project name="android_external_exfatprogs" path="external/exfatprogs" remote="akky" revision="refs/heads/faltu-1.2.8" />
+  <project name="android_device_motorola_rhodep-kernel" path="device/motorola/rhodep-kernel" remote="akky" revision="refs/heads/faltu-17-qpr2" />
 </manifest>
