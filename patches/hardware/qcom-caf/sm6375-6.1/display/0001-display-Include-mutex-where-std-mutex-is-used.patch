@@ -1,0 +1,58 @@
+From 40f1d9d3301ed5739c0f6007652cd45e6d66ba80 Mon Sep 17 00:00:00 2001
+From: Ashwin Devi Srinivasan <ashwin@ashds.dev>
+Date: Thu, 3 Dec 2026 14:48:03 +0400
+Subject: [PATCH] display: Include <mutex> where std::mutex is used
+
+Android 17 QPR2 builds C++ as gnu++23, and libc++ drops the transitive
+includes it keeps for older standards. The display config service,
+the composer CPU hint helper and the QMAA composer client declare
+std::mutex or std::recursive_mutex members and lock them with
+std::lock_guard without including <mutex>.
+
+Change-Id: Id3717ee8a285de07a4c2f8a569693ebceda9188e
+---
+ composer/cpuhint.h                | 2 ++
+ qmaa/QtiQmaaComposerClient.h      | 1 +
+ services/config/src/device_impl.h | 1 +
+ 3 files changed, 4 insertions(+)
+
+diff --git a/composer/cpuhint.h b/composer/cpuhint.h
+index da91f24..d7d8e37 100644
+--- a/composer/cpuhint.h
++++ b/composer/cpuhint.h
+@@ -41,6 +41,8 @@
+ #include <utils/sys.h>
+ #include <utils/Timers.h>
+ 
++#include <mutex>
++
+ namespace sdm {
+ 
+ enum PerfHintThreadType {
+diff --git a/qmaa/QtiQmaaComposerClient.h b/qmaa/QtiQmaaComposerClient.h
+index 4dead87..6d74121 100644
+--- a/qmaa/QtiQmaaComposerClient.h
++++ b/qmaa/QtiQmaaComposerClient.h
+@@ -31,6 +31,7 @@
+ #include <hidl/MQDescriptor.h>
+ #include <hidl/Status.h>
+ #include <log/log.h>
++#include <mutex>
+ #include <unordered_set>
+ #include <unordered_map>
+ #include <vector>
+diff --git a/services/config/src/device_impl.h b/services/config/src/device_impl.h
+index dd0e536..2bcab73 100644
+--- a/services/config/src/device_impl.h
++++ b/services/config/src/device_impl.h
+@@ -71,6 +71,7 @@
+ #include <log/log.h>
+ #include <config/device_interface.h>
+ #include <map>
++#include <mutex>
+ #include <utility>
+ #include <string>
+ #include <vector>
+-- 
+2.43.0
+

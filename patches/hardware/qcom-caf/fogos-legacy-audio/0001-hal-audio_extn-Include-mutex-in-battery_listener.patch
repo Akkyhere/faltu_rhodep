@@ -1,0 +1,29 @@
+From d792b09c4e5ae6e21a152072a8720ab23ec82452 Mon Sep 17 00:00:00 2001
+From: Ashwin Devi Srinivasan <ashwin@ashds.dev>
+Date: Thu, 3 Dec 2026 15:11:06 +0400
+Subject: [PATCH] hal: audio_extn: Include <mutex> in battery_listener
+
+Android 17 QPR2 builds C++ as gnu++23, and libc++ drops the transitive
+includes it keeps for older standards. battery_listener.cpp uses
+std::mutex and std::lock_guard but only included <thread>.
+
+Change-Id: I2b6c75a8806ef4692dd6a18d42ee9fff08301f74
+---
+ hal/audio_extn/battery_listener.cpp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/hal/audio_extn/battery_listener.cpp b/hal/audio_extn/battery_listener.cpp
+index 14be797..b5a893d 100644
+--- a/hal/audio_extn/battery_listener.cpp
++++ b/hal/audio_extn/battery_listener.cpp
+@@ -36,6 +36,7 @@
+ #include <android/hardware/health/2.0/IHealth.h>
+ #include <healthhalutils/HealthHalUtils.h>
+ #include <hidl/HidlTransportSupport.h>
++#include <mutex>
+ #include <thread>
+ #include "battery_listener.h"
+ 
+-- 
+2.43.0
+

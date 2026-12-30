@@ -1,0 +1,29 @@
+From 2ba008650a2bdc887c433e0ba2b7a89758ae0d7d Mon Sep 17 00:00:00 2001
+From: Ashwin Devi Srinivasan <ashwin@ashds.dev>
+Date: Thu, 3 Dec 2026 14:48:03 +0400
+Subject: [PATCH] hal: Include <memory> in AudioStream.h
+
+Android 17 QPR2 builds C++ as gnu++23, and libc++ drops the transitive
+includes it keeps for older standards. AudioStream.h holds the HAL
+streams in std::shared_ptr members without including <memory>.
+
+Change-Id: I15b8ed9bae40b8be33bdd11b903e70d2c6e270fb
+---
+ hal/inc/AudioStream.h | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/hal/inc/AudioStream.h b/hal/inc/AudioStream.h
+index b185aed..f08992a 100755
+--- a/hal/inc/AudioStream.h
++++ b/hal/inc/AudioStream.h
+@@ -39,6 +39,7 @@
+ #include <stdlib.h>
+ #include <unistd.h>
+ 
++#include <memory>
+ #include <set>
+ #include <string>
+ 
+-- 
+2.43.0
+
