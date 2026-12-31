@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<manifest>
+  <!-- rhodep, FALTU OS v1.0-base ke saath lock -->
+  <remote name="sedona61" fetch="https://github.com/Motorola-Sedona61/" />
+  <remote name="akky" fetch="https://github.com/Akkyhere/" />
+  <remote name="deivid21" fetch="https://gitlab.com/Deivid21/" />
+  <remove-project path="device/motorola/rhodep" optional="true" />
+  <project name="sedon_android_device_motorola_rhodep" path="device/motorola/rhodep" remote="akky" revision="c534cd18f95c37bf71d4dd70e3c48e3ff7b984cb" upstream="refs/heads/pixelqpr2" />
+  <remove-project path="device/motorola/sm6375-common" optional="true" />
+  <project name="sedona_android_device_motorola_sm6375-common" path="device/motorola/sm6375-common" remote="akky" revision="533ffcaa902332d2fcb8eeb05c2ce8c8ece3897c" upstream="refs/heads/pixelqpr2" />
+  <remove-project path="vendor/qcom/opensource/healthd-ext" optional="true" />
+  <project name="android_vendor_qcom_opensource_healthd-ext" path="vendor/qcom/opensource/healthd-ext" remote="sedona61" revision="1fedd4c34d43fdb6f6d0475388922dccd945d6a1" upstream="refs/heads/lineage-24.0-6.1" />
+  <remove-project path="hardware/qcom-caf/bootctrl" optional="true" />
+  <project name="android_hardware_qcom_bootctrl" path="hardware/qcom-caf/bootctrl" remote="sedona61" revision="a5d3cc9a04f2176368fa799ad591691cd2a5412f" upstream="refs/heads/lineage-24.0-6.1" />
+  <remove-project path="hardware/qcom-caf/common" optional="true" />
+  <project name="android_hardware_qcom_common" path="hardware/qcom-caf/common" remote="sedona61" revision="d7a5d3fdd4802c7c191160bc0d0446a564176667" upstream="refs/heads/lineage-24.0-6.1">
+    <linkfile src="os_pickup_aosp.mk" dest="hardware/qcom/Android.mk" />
+    <linkfile src="os_pickup_sepolicy_vndr.mk" dest="device/qcom/sepolicy_vndr/SEPolicy.mk" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/msm8953/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sdm660/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8150/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8250/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8350/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8450/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8450-6.6/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8550/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8650/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8750/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8850/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm6375-6.1/Android.bp" />
+  </project>
+  <remove-project path="hardware/qcom-caf/fogos-legacy-audio" optional="true" />
+  <project name="android_hardware_qcom_audio" path="hardware/qcom-caf/fogos-legacy-audio" remote="sedona61" revision="3d8cae5e4f7c5a7394e2df42ec5c01bcdc6ad187" upstream="refs/heads/lineage-24.0-6.1" />
+  <remove-project path="hardware/qcom-caf/sm6375-6.1/display" optional="true" />
+  <project name="android_hardware_qcom_display" path="hardware/qcom-caf/sm6375-6.1/display" remote="sedona61" revision="186234ad53eaa1ebc23c0a2230fb0f007ec50b77" upstream="refs/heads/lineage-24.0-6.1" />
+  <remove-project path="hardware/qcom-caf/thermal" optional="true" />
+  <project name="android_hardware_qcom_thermal" path="hardware/qcom-caf/thermal" remote="sedona61" revision="69a59b2efd1fa4d3cb77f3ff9c34054c0b026e18" upstream="refs/heads/lineage-24.0-6.1" />
+  <remove-project path="vendor/motorola/rhodep" optional="true" />
+  <project name="proprietary_vendor_motorola_rhodep" path="vendor/motorola/rhodep" remote="sedona61" revision="d227f336bb6c288ed8044e3677d4365f57898be8" upstream="refs/heads/lineage-24.0" />
+  <remove-project path="vendor/motorola/sm6375-common" optional="true" />
+  <project name="sedona_proprietary_vendor_motorola_sm6375-common" path="vendor/motorola/sm6375-common" remote="akky" revision="2b0121cd13a45d203f9398a7f73275b4c1a97c62" upstream="refs/heads/pixelqpr2" />
+  <remove-project path="hardware/qcom-caf/sm6375-6.1/audio/primary-hal" optional="true" />
+  <project name="android_hardware_qcom_audio_ar" path="hardware/qcom-caf/sm6375-6.1/audio/primary-hal" remote="sedona61" revision="0cf6bff5ff60a9b4be83d556e86d7b8787d21851" upstream="refs/heads/lineage-24.0-6.1" />
+  <remove-project path="hardware/qcom-caf/sm6375-6.1/audio/pal" optional="true" />
+  <project name="android_vendor_qcom_opensource_arpal_lx" path="hardware/qcom-caf/sm6375-6.1/audio/pal" remote="sedona61" revision="c0732d064f6aaef92971830c330419f54a2c5901" upstream="refs/heads/lineage-24.0-6.1" />
+  <remove-project path="hardware/qcom-caf/sm6375-6.1/audio/agm" optional="true" />
+  <project name="android_vendor_qcom_opensource_agm" path="hardware/qcom-caf/sm6375-6.1/audio/agm" remote="sedona61" revision="484953ff2140ad1d95c534582d13575511721a4b" upstream="refs/heads/lineage-24.0-6.1" />
+  <remove-project path="hardware/qcom-caf/sm6375-6.1/audio/graphservices" optional="true" />
+  <project name="android_vendor_qcom_opensource_audioreach_graphservices" path="hardware/qcom-caf/sm6375-6.1/audio/graphservices" remote="sedona61" revision="75d5e460413cad62a53f4621f9d9bd04ab664afd" upstream="refs/heads/lineage-24.0-6.1" />
+  <remove-project path="hardware/qcom-caf/sm6375-6.1/data-ipa-cfg-mgr" optional="true" />
+  <project name="android_vendor_qcom_opensource_data_ipa_cfg_mgr" path="hardware/qcom-caf/sm6375-6.1/data-ipa-cfg-mgr" remote="sedona61" revision="25c9f00bca0421b62abf3aaed37f5ddd4e291260" upstream="refs/heads/lineage-24.0-6.1" />
+  <remove-project path="hardware/qcom-caf/sm6375-6.1/dataipa" optional="true" />
+  <project name="android_vendor_qcom_opensource_dataipa" path="hardware/qcom-caf/sm6375-6.1/dataipa" remote="sedona61" revision="097d03efe9d5d3960a1e3a941c481327fb589270" upstream="refs/heads/lineage-24.0-6.1" />
+  <remove-project path="hardware/motorola" optional="true" />
+  <project name="LineageOS/android_hardware_motorola" path="hardware/motorola" remote="github" revision="50e65e5fd3ede70dd6417a9dbfe0ce5d798c626e" />
+  <remove-project path="hardware/samsung_slsi/nfc" optional="true" />
+  <project name="LineageOS/android_hardware_samsung_slsi_nfc" path="hardware/samsung_slsi/nfc" remote="github" revision="88490b4408246e6c10ef1a6942844796f66dee5e" />
+  <project name="moto_hardware_dolby" path="hardware/dolby" remote="akky" revision="6b70b67aba08dd78c845a7bdc7f0069e7487e17a" upstream="refs/heads/moto-A17neondolby" />
+  <project name="vendor_motorola_MotCamera-common" path="vendor/motorola/MotCamera-common" remote="akky" revision="042cc8f8517cfc8e6b2003beee598bbf6fe1519c" upstream="refs/heads/pixelqpr2" />
+  <project name="proprietary_vendor_motorola_MotCamera4-sm6375" path="vendor/motorola/MotCamera4-sm6375" remote="deivid21" revision="3dead11d5ea804d7fe9b9ed26ed591a3805f7d61" upstream="refs/heads/android-17" />
+  <project name="proprietary_vendor_motorola_MotorolaSettingsProvider" path="vendor/motorola/MotorolaSettingsProvider" remote="deivid21" revision="781e4dab62849b7ccdb15e14d41855c92cf716b9" upstream="refs/heads/android-17" />
+  <project name="proprietary_vendor_motorola_MotoPhotoEditor" path="vendor/motorola/MotoPhotoEditor" remote="deivid21" revision="ce014d2da1a56f15e295079a16b5cd23d38fc295" upstream="refs/heads/android-17" />
+  <project name="proprietary_vendor_motorola_MotCamera3AI-sm6375" path="vendor/motorola/MotCamera3AI-sm6375" remote="deivid21" revision="c6e2657b81e63a0d6db755e2b81abd702ba60d06" upstream="refs/heads/android-17" />
+  <project name="proprietary_vendor_motorola_MotCameraAI-common" path="vendor/motorola/MotCameraAI-common" remote="deivid21" revision="a146126245f0592d59a910edb55a0752f3774b60" upstream="refs/heads/android-17" />
+  <project name="proprietary_vendor_motorola_MotoSignatureApp" path="vendor/motorola/MotoSignatureApp" remote="deivid21" revision="0949d5c2acfe7dbe25a38b417f3e47ebdf032967" upstream="refs/heads/android-17" />
+  <project name="android_device_motorola_rhodep-kernel" path="device/motorola/rhodep-kernel" remote="akky" revision="21b7a8c3f2c4b7e05ba835e16d3bfc140e0046f0" upstream="refs/heads/faltu-17-qpr2" />
+</manifest>
