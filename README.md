@@ -1,9 +1,27 @@
 # FALTU OS for moto g82 5G (rhodep)
 
+Sync [FALTU OS](https://github.com/FaltuOS/android_manifest) first. Then add the device from the ROM folder, with the file that belongs to your branch:
+
+| Branch of the ROM | File |
+|---|---|
+| `faltu-17-qpr2-stable` | `rhodep-stable.xml` |
+| `faltu-17-qpr2` | `rhodep.xml` |
+
 ```bash
-cp faltu_rhodep/rhodep.xml .repo/local_manifests/
+git clone https://github.com/Akkyhere/faltu_rhodep
+mkdir -p .repo/local_manifests
+cp faltu_rhodep/rhodep-stable.xml .repo/local_manifests/rhodep.xml
 repo sync
 bash faltu_rhodep/apply.sh   # after every sync
+```
+
+## Build
+
+```bash
+source build/envsetup.sh
+export TARGET_PREBUILT_KERNEL_HEADERS=device/motorola/rhodep-kernel/6.1/kernel-uapi-headers.tar.gz
+breakfast rhodep user
+m faltu
 ```
 
 ## Credits
