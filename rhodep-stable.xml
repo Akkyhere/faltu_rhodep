@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <manifest>
-  <!-- rhodep, FALTU OS v1.0-base ke saath lock -->
+  <!-- rhodep, FALTU OS v1.0-rc1 ke saath lock -->
   <remote name="sedona61" fetch="https://github.com/Motorola-Sedona61/" />
   <remote name="akky" fetch="https://github.com/Akkyhere/" />
   <remote name="deivid21" fetch="https://gitlab.com/Deivid21/" />
