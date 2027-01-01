@@ -1,0 +1,29 @@
+From 21ac7603ebcd2b39528be032db834fc669a97cff Mon Sep 17 00:00:00 2001
+From: Akky <itsakkysharma@gmail.com>
+Date: Fri, 1 Jan 2027 20:40:12 +0530
+Subject: [PATCH] rhodep: Show who maintains the phone
+
+About phone shows this name. Without it, there is no such line.
+
+Change-Id: I7910ce4aac03a4864de62aaf1dba0a0e950e14e6
+---
+ custom_rhodep.mk | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/custom_rhodep.mk b/custom_rhodep.mk
+index c8c7805..ad16195 100644
+--- a/custom_rhodep.mk
++++ b/custom_rhodep.mk
+@@ -15,6 +15,9 @@ ifeq ($(TARGET_BUILD_VARIANT),userdebug)
+ WITH_ADB_INSECURE := true
+ endif
+ 
++# The name that About phone shows
++FALTU_MAINTAINER := Akky
++
+ # Inherit some common PixelOS stuff.
+ $(call inherit-product, vendor/custom/config/common_full_phone.mk)
+ 
+-- 
+2.43.0
+
